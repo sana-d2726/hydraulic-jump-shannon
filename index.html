@@ -286,20 +286,64 @@ footer{padding:22px 20px;border-top:1px solid var(--line);font-size:15px;color:v
 <div class="view" id="v-project">
 <section>
 <h2>Presentation video</h2>
-<div class="row"><input id="yturl" placeholder="https://www.youtube.com/watch?v=..." style="max-width:420px" aria-label="YouTube link"><button id="ytset">Set link</button></div>
-<p><a id="ytlink" href="https://www.youtube.com/watch?v=REPLACE_ME" target="_blank" rel="noopener"><b>Watch the presentation on YouTube</b></a> <span class="todo">(video not finished; replace this link in the page source)</span></p>
-<h2 style="margin-top:30px">Verbatim YouTube transcript</h2>
-<p>Paste the unedited auto-generated transcript below (YouTube Studio, Subtitles, English auto-generated). The assignment asks for it verbatim, so don’t clean it up.</p>
-<textarea aria-label="Transcript" placeholder="Paste auto-generated transcript here..."></textarea>
+<p><a id="ytlink" href="https://www.youtube.com/watch?v=1lQZ4rnR1Ro" target="_blank" rel="noopener"><b>Watch our presentation on YouTube</b></a></p>
+<h3>Who presented what</h3>
+<div class="scroll"><table>
+<tr><th>#</th><th>Segment</th><th>Presenter</th></tr>
+<tr><td>1</td><td>Website intro: components and tabs, built with Claude AI, critiqued with ChatGPT, Gemini and Muse</td><td>Sania</td></tr>
+<tr><td>2</td><td>Theory and history</td><td>Amaya</td></tr>
+<tr><td>3</td><td>Derivations</td><td>Praapti</td></tr>
+<tr><td>4</td><td>Interactive simulation: entering values for each flow regime, the momentum graph</td><td>Sania</td></tr>
+<tr><td>5</td><td>AI critiques of the website</td><td>Jeff</td></tr>
+</table></div>
+<h2 style="margin-top:30px">Transcript</h2>
+<p style="font-size:15px;color:var(--muted)">Edited from YouTube’s auto-generated transcript: timestamps and most filler words removed, and speech-recognition errors in names and terms corrected (for example Froude, Bélanger, Bidone). Spoken content is otherwise unchanged.</p>
+<div style="max-height:520px;overflow:auto;border:1px solid var(--line);padding:6px 18px 12px;background:var(--surface);border-radius:6px" tabindex="0" aria-label="Presentation transcript">
+<h3>Sania: website introduction</h3>
+<p>Hi everyone, my name is Sania. Our project is based on hydraulic jumps in a rectangular channel, and we’re going to explore the fluid mechanics behind this phenomenon using our history, our mathematical theory, our derivations, as well as an interactive simulation. We built this website with the assistance of Claude AI to bring all the different sections and tabs together.</p>
+<p>Let’s walk you through how this website is organized. The first is a Paper tab, where we explain the theory about what a hydraulic jump is, its history, the flow regimes, derivations, and a bunch of other things that explain our phenomenon. We’ve also included our assumptions, our worked examples, as well as references and citations.</p>
+<p>The second tab is the Interactive simulation. Here we can update our experiment based on our upstream depth and our upstream velocity, y₁ and V₁ respectively, and we get to find our Froude number. We also have a graph presenting the momentum function M against depth y. We’ll come back to this later and demonstrate what happens under different flow regimes with different y₁ and V₁ values.</p>
+<p>Finally, we have the Project and AI process tab. This explains the development of our website, which I contributed to. I created this website in Claude AI and had the help of my teammates, who made critiques using Muse, ChatGPT and Gemini. This tab also explains our references, what we learned and what we want to learn, comparing models against each other, and essentially exploring what our models can and can’t do in engineering coursework. Over here is a placeholder for our presentation video as well as the YouTube transcript, which will go live after this video is recorded. With that, I’m going to hand it over to Amaya to explain the theory and history of hydraulic jumps and the phenomenon.</p>
+<h3>Amaya: theory and history</h3>
+<p>So exactly what is a hydraulic jump? A hydraulic jump is when the flow goes from supercritical to subcritical. I’ll talk more on the next slide about exactly how that’s possible with the Froude number, but first I’m going to talk about the history.</p>
+<p>Leonardo da Vinci actually observed the hydraulic jump before it was studied by Bidone in 1820. He made sketches of what we now know as hydraulic jumps. Like I said, Bidone ran the experiments in 1820, and the Bélanger equation, the derivation for hydraulic jumps, was made in 1831 [sources give 1841]. By design, you’ve probably seen hydraulic jumps in dams, weirs and sluice gates. Basically, this helps protect the stream bed. At home, you’ll see this in your sink or bathroom. A little example we can have here, on this right side using our cursor, is our standard hydraulic jump.</p>
+<p>Like I said previously, the Froude number helps us determine whether a flow is supercritical, subcritical or critical. On this slide, it’s supercritical when the Froude number is greater than one: fast, shallow, and upstream controls. Critical is the transition state between supercritical and subcritical. Subcritical is when the Froude number is less than one: it’s slow, and downstream controls. This is how our hydraulic jump occurs: it goes from supercritical to subcritical. And the equation we have at the bottom is our energy dissipation.</p>
+<p>A little more about the Froude number. When the Froude number upstream of the jump is less than or equal to one, there is no hydraulic jump and no energy is dissipated. From 1 to 1.7, this is our undular jump, with waves that flow downstream. There’s not a lot of mechanical energy dissipated. Next, 1.7 to 2.5 is a weak jump. It dissipates more energy than the undular jump, but still not a lot. Next, 2.5 to 4.5 is an oscillating jump. It oscillates between supercritical and subcritical, so it goes back and forth, and its energy dissipation is about 15% to 45%. Our best one is 4.5 to 9, the steady jump. It’s less sensitive to downstream conditions, and the energy dissipation is very, very high, from 45% to 70%. Then the highest is a Froude number greater than 9. Energy dissipation is high, so most of the energy is lost in this range, and there are large downstream waves.</p>
+<p>I talked a lot about energy, but I haven’t talked about momentum. Momentum is actually conserved across the jump, unlike energy. This equation talks about the momentum between the two depths: our supercritical depth y₁ and our subcritical depth y₂. It shows how momentum is conserved across the jump, but energy is not.</p>
+<h3>Praapti: derivations</h3>
+<p>Okay, so now I will be talking about how to derive the Bélanger equation. We talked about the Bélanger equation earlier, and now that we have discussed how momentum is conserved, as explained by Amaya, we’re going to derive the depth ratio, which is the Bélanger equation, using the continuity equation and a momentum balance, and also using the Froude number at the end. Let me show you the website that we have for it.</p>
+<p>The continuity equation is area times velocity. For a rectangular channel, which is what our experiment is about, the area is width times depth, so that’s how we use it in the continuity formula. Why are we only looking at continuity and the momentum balance? Because momentum is conserved and we are not using Bernoulli’s equation. Bernoulli’s equation is only for frictionless flow, but there can be losses in hydraulic jumps.</p>
+<p>First, we start with the formula of momentum, which is mass times velocity. We find the total force acting on the water, which is the change in momentum over the change in time. We use the mass flow rate, the mass entering per second, which is density times the volumetric flow rate, and we use this for the volumetric flow rate per unit width. Later you’ll see that the width cancels out. This is what the equation looks like for the total forces acting in the x direction, because the flow goes from left to right. The other expression for the total force is the difference in pressure force between the two regions, minus the drag force. We assume the pressure is ρgh, density times gravitational acceleration times depth, so the pressure force is the area of these two triangles multiplied by density and g, which we can write as the specific weight. The drag force we take as zero, because we assume the frictional resistance over a short jump is negligible, just for this example so that you can derive it. Then you equate the two expressions, and after cancelling out the width, this is the momentum balance you’re left with. When you substitute the continuity equation into the momentum balance, you see the momentum in region one equated to the momentum in region two. Simplifying gives the specific momentum function, which is also used in the momentum–depth diagram later.</p>
+<p>Now that we have the momentum balance, we use it to derive the Bélanger equation. We divide by y₂ minus y₁, substitute the Froude number, and after a really long calculation, substituting r as the depth ratio, we get the depth ratio equation, or the Bélanger equation. You can see the entire derivation given here, and you get the same Bélanger equation.</p>
+<p>Now let’s move on to the energy loss equation. The energy loss is the energy in region one minus the energy in region two. Why region one minus region two? Because the energy in region one is greater. Energy is not conserved across the jump, since mechanical energy is used up in making the jump. The equation we use for energy is the depth plus velocity squared over 2g. Now that we have the continuity equation, we rearrange and substitute, doing region one minus region two, use the momentum balance, and find the loss in energy. This is what we end up with.</p>
+<p>Since there is energy loss, we also know that power is dissipated. The formula for power is change in energy divided by change in time. But this is the energy loss that we found, and we’re looking at the mechanical energy in the system. The energy loss is equal to the mechanical energy divided by the weight of the fluid. When you rearrange it, find the formula for weight, and substitute the specific weight and flow rate into the power equation, this is what you’re left with: the power dissipation equation. We have also done a unit check, and after you multiply everything you should get joules per second, which is watts, the unit of power. So we know that is valid. Now we’re going to look at the experiment design, which will be demonstrated by Sania.</p>
+<h3>Sania: interactive simulation</h3>
+<p>Hi everyone. For our interactive simulation tab, we’re looking at hydraulic jumps in a rectangular channel. Essentially this happens when fast-moving, shallow water transitions suddenly into slow-moving, deeper water. This is important because it helps us understand how water loses energy, particularly in dams, spillways and drainage channels.</p>
+<p>Before looking at the actual hydraulic jump, we can look at the values we can experiment with: upstream depth y₁, upstream velocity V₁ and channel width b. We’ll keep the channel width constant and look at our three main flow regimes: subcritical, critical and supercritical.</p>
+<p>First, subcritical. Let’s say y₁ is 0.5 and V₁ is 1. When we update the experiment, our water is moving relatively slowly, our Froude number is less than one, and waves can actually travel upstream against the direction of the flow.</p>
+<p>Next is critical flow, where y₁ can be 0.25 and V₁ can be 1.56. If we update the experiment, the Froude number is about one. This is the exact transition between subcritical and supercritical. No hydraulic jump forms, and the flow is balanced between the effects of gravity and inertia.</p>
+<p>Then we have supercritical flow. If y₁ is 0.2 and V₁ is something like 4.5, and we update our experiment, we can see a very turbulent flow. Our Froude number is approximately 3.21, which is greater than one. As you can see, the water is much shallower and moving significantly faster. The turbulent region that forms is called the roller. There’s a lot of mixing, swirling and energy dissipation happening here. If you look at our results, the initial water depth was 0.20 and the velocity was 4.5.</p>
+<p>One other thing our simulation shows is how the momentum function M changes against depth y. The important concept here is that momentum is conserved across an idealized hydraulic jump even though mechanical energy is lost. The simulation calculates the downstream depth using the Bélanger equation that Praapti talked about, and relates the initial Froude number to the final water depth. We’ve also included different preset jump conditions, such as undular and oscillating, and we can see that the hydraulic jump type here is oscillating. Now we’re going to move on to our project and AI process, as well as its critiques, handled by Jeff. Thank you.</p>
+<h3>Jeff: AI process and critiques</h3>
+<p>So how we made this website: we used three different AI models for critiques, Gemini, Muse and ChatGPT. Claude AI was used to build the website, Gemini also helped with the derivations, and Claude helped with gathering our research, which allowed us to check sources and verify our results.</p>
+<p>We basically had three different drafts, which were used to update our project template, simulator and theory, fix our sliders for the interactive simulation, and finally give us the full derivation, which included a momentum–depth graph and a worked example.</p>
+<p>At the very end, we had Muse verify our equations and the derivation of the Bélanger equation, energy loss and power, and it reported that our derivation was correct. It praised our tailwater explanation and the way our theory explanation flows. It really liked our Buckingham Pi explanation, which goes into dimensional analysis, and it liked the worked example at the end, which explained how our default numerical results were calculated.</p>
+<p>As for cons, it didn’t like that we went only by theory and didn’t use any experimental values to check our simulation against the theory. And lastly, it didn’t like that we didn’t have interactive questions or self-checks for readers to see whether they understand what’s going on as they read through the paper.</p>
+<p>Muse also recommended, for future work, adding computational fluid dynamics, which is more advanced computation. That includes Reynolds-averaged Navier–Stokes, which models average fluid motion; turbulence models, which approximate turbulence effects; and volume of fluid, which looks at how fluids interact at an interface. For our example, that’s an air–water interface, right in the middle here.</p>
+<p>Lastly, we had a few other recommendations from Muse. A depth versus distance graph, which is a more straightforward explanation of the depth ratio. A depth ratio versus Froude number graph, which shows the relationship between those and how that relates to the different types of hydraulic jumps. And then a specific energy versus depth graph, which shows how energy loss is calculated at different levels in our simulator, because we have conservation of momentum but mechanical energy is still dissipated.</p>
+<p>To go over our teamwork: Praapti worked on the research notes and the derivation of our equations, using the continuity equation and conservation of mass to get the Bélanger equation. She came up with the overall project idea, gave us the prompt and formatting ideas, and worked on the project document assembly. Amaya focused on the history of hydraulic jump research and also double-checked the sources that Claude was referencing. She also worked on editing our video and did the project management. Sania and I both did website development. Sania worked on the website using Muse and created the simulations, and I used a version for ChatGPT. We made two different versions of the website from our desires for the overall project goal, and Sania’s was picked as the final version to use. That’s basically all that we did, and here are the references that we included. Are there any questions left?</p>
+</div>
 </section>
 <section>
 <h2>How we made this: AI models and process</h2>
 <p><b>This is an AI project</b> exploring what AI can do for engineering coursework. Every equation was checked against our sources and a hand calculation (the worked example above).</p>
 <div class="scroll"><table>
 <tr><th>Task</th><th>Model or tool</th><th>What we asked</th></tr>
-<tr><td>Website draft and critique</td><td>Muse</td><td>“Explain hydraulic jumps and create a website… animation of an experiment done in a rectangular channel with an input box for values.” Later: critique the HTML against the professor’s CheTools Fluid Mechanics site.</td></tr>
+<tr><td>Website build and simulator</td><td>Claude AI (Sania)</td><td>Built the tabs, derivation and interactive simulation across three drafts. This version was chosen as the final website.</td></tr>
+<tr><td>Alternate website version</td><td>ChatGPT (Jeff)</td><td>A second version built from the same project goals, used for comparison.</td></tr>
+<tr><td>Critiques of the website</td><td>Gemini, Muse and ChatGPT (Jeff)</td><td>Critiqued the website; Muse also verified the Bélanger, energy loss and power derivations (results below).</td></tr>
 <tr><td>Derivations</td><td>Gemini</td><td>Momentum balance and depth ratio from the Wikipedia rectangular-channel page “showing all steps”; then the energy loss equation; then power dissipated.</td></tr>
-<tr><td>Research cleanup and APA references</td><td>Claude</td><td>Update research notes, check sources, and format an APA 7 reference list.</td></tr>
+<tr><td>Research cleanup and APA references</td><td>Claude</td><td>Update research notes, check sources, and format an APA 7 reference list. Amaya double-checked the sources it used.</td></tr>
 </table></div>
 <h3>Iteration and our reasoning</h3>
 <ol>
@@ -307,6 +351,13 @@ footer{padding:22px 20px;border-top:1px solid var(--line);font-size:15px;color:v
 <li><b>Draft 2:</b> we fixed gravity as a constant, labeled the turbulent region and added sliders including the jump toe.</li>
 <li><b>Draft 3:</b> restructured to match our research outline (theory, experiment, derivation, simulation, video, references, contributions), added the full derivation, the M-y graph, a worked example, and a layout modeled on a classmate’s paper-plus-demo site.</li>
 </ol>
+<h3>Critique results (Muse review, as presented in the video)</h3>
+<ul>
+<li><b>Verified:</b> the derivations of the Bélanger equation, energy loss and power were reported correct.</li>
+<li><b>Praised:</b> the tailwater explanation, the flow of the theory, the Buckingham Pi dimensional analysis, and the worked example showing how the default results were calculated.</li>
+<li><b>Criticized:</b> the project relies on theory only, with no experimental values to compare against the simulation, and has no interactive self-check questions for readers.</li>
+<li><b>Future work suggested:</b> computational fluid dynamics (Reynolds-averaged Navier–Stokes for average motion, turbulence models, and volume of fluid for the air–water interface), plus three more graphs: depth versus distance, depth ratio versus Froude number, and specific energy versus depth.</li>
+</ul>
 <h3>Critique by a second model: what we accepted and rejected</h3>
 <p class="todo">Proposed decisions from our team notes; confirm before submitting.</p>
 <div class="scroll"><table>
@@ -355,10 +406,10 @@ footer{padding:22px 20px;border-top:1px solid var(--line);font-size:15px;color:v
 <h2>Contributions</h2>
 <div class="scroll"><table>
 <tr><th>Member</th><th>Contribution</th></tr>
-<tr><td>Praapti</td><td>Research notes, website idea and outline, website prompt, assembly of the project document</td></tr>
-<tr><td>Amaya</td><td>History and Hewett video research, source-checking, APA references</td></tr>
-<tr><td>Sania</td><td class="todo">add contribution</td></tr>
-<tr><td class="todo">other members</td><td class="todo">add contribution</td></tr>
+<tr><td>Sania</td><td>Website intro (components and tabs, built with Claude AI, critiqued with ChatGPT, Gemini and Muse); interactive simulation, entering values for each flow regime, and the graph; website development (final version)</td></tr>
+<tr><td>Amaya</td><td>Theory and history; history research, double-checking Claude’s sources, video editing, project management</td></tr>
+<tr><td>Praapti</td><td>Derivations (continuity, momentum balance, Bélanger equation, energy loss, power); research notes, project idea, prompt and formatting ideas, project document assembly</td></tr>
+<tr><td>Jeff</td><td>AI critiques of the website (Gemini, Muse, ChatGPT); ChatGPT version of the website; AI process and teamwork presentation</td></tr>
 </table></div>
 </section>
 </div>
@@ -469,7 +520,6 @@ $('apply').onclick=setup;
 $('pause').onclick=e=>{paused=!paused;e.target.textContent=paused?'Resume':'Pause'};
 document.querySelectorAll('[data-p]').forEach(b=>b.onclick=()=>{const [fr,y]=b.dataset.p.split(',').map(Number);
  $('y1').value=y;$('v1').value=(fr*Math.sqrt(G*y)).toFixed(2);syncR();setup()});
-$('ytset').onclick=()=>{const u=$('yturl').value.trim();if(/^https:\/\/(www\.)?(youtube\.com|youtu\.be)\//.test(u))$('ytlink').href=u;else alert('Enter a full https://youtube.com or https://youtu.be link.')};
 setup();requestAnimationFrame(loop);
 </script>
 </body>
